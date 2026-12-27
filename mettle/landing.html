@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mettle, a habit tracker</title>
+<meta name="description" content="Tick what you did. Every week you keep is struck into a medal. One file, works offline, nothing leaves your phone.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E9EBEE" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#101113" media="(prefers-color-scheme:dark)">
+<!-- the app's own policy: index.html, _headers and vercel.json say the same -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- what a shared link shows; tools/assemble.mjs makes the picture's address absolute when the host says what it is -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mettle">
+<meta property="og:title" content="Mettle. Keep the day, earn the week.">
+<meta property="og:description" content="A habit tracker that strikes every week you keep into a medal.">
+<meta property="og:image" content="icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mettle: a silver medal with a line in it for every habit kept that week">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+  /* the app's own arrangement: the medal fills one side of the room, the words and the keys stand on the other */
+  .hero{display:grid;gap:26px;padding-top:4px;padding-bottom:72px}
+  .thing{position:relative;width:min(100%,46vh,420px);margin:0 auto;aspect-ratio:1;isolation:isolate}
+  .thing img{display:block;width:100%;height:100%}
+  .thing::before{content:"";position:absolute;z-index:-1;left:10%;right:10%;bottom:-3%;height:14%;border-radius:50%;background:var(--shadow-deep);filter:blur(18px)}
+  .hero h1{font-size:clamp(40px,12.5vw,60px);line-height:.98;letter-spacing:-.05em}
+  .lede{max-width:24em;margin:16px 0 24px;font-size:clamp(18px,1.5vw,21px);line-height:1.42}
+  .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;max-width:460px}
+  .day{min-height:54px;padding:0 0 3px;border:0;border-radius:13px;color:var(--bone);font:600 16px/1 var(--sans);cursor:pointer;background:linear-gradient(var(--key),var(--key-2));
+    box-shadow:inset 0 1px 0 var(--lip),inset 0 0 0 1px var(--rim),inset 0 -2px 0 var(--edge),0 6px 12px -5px var(--shadow-deep);transition:transform .09s,box-shadow .09s}
+  .day:active{transform:translateY(2px)}
+  .day[aria-pressed=true]{color:var(--m-ink);background:linear-gradient(100deg,var(--m),var(--m-hi) 34%,var(--m) 62%,var(--m-lo) 130%);
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--m-lo) 62%,var(--m-ink)),inset 0 5px 6px -4px color-mix(in srgb,var(--m-ink) 62%,transparent),inset 0 -2px 0 var(--m-hi)}
+  .won{margin:14px 0 28px;min-height:1.5em;font-weight:500}
+  .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+  .go a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+  .hit{animation:hit .34s}
+  @keyframes hit{15%{transform:translateY(8px) scale(.985)}40%{transform:translateY(-4px)}70%{transform:translateY(2px)}}
+
+  h2{margin:0;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.045em}
+  .big{max-width:30em;margin-top:14px;font-size:clamp(18px,1.5vw,21px);line-height:1.42}
+
+  .year{padding-top:40px;padding-bottom:84px;overflow:hidden}
+  .year img{display:block;width:max(100%,760px);height:auto;margin-top:36px}
+
+  /* three screens, as the app draws them: side by side, or a row to swipe on a phone */
+  .screens{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:6px;padding-bottom:84px}
+  .screens::-webkit-scrollbar{display:none}
+  .screens figure{flex:none;width:min(290px,74vw);scroll-snap-align:center}
+  .screens figcaption{margin-top:22px;color:var(--muted)}
+  .screens figcaption b{display:block;font-size:20px;letter-spacing:-.025em}
+  .screens img{display:block;width:100%;height:auto;border-radius:34px;box-shadow:0 0 0 1px var(--line),0 26px 50px -18px var(--shadow-deep)}
+
+  .rules{padding-bottom:96px}
+  .rules dl{display:grid;gap:26px 48px;margin-top:36px}
+  .rules dt{font-weight:600;font-size:20px;letter-spacing:-.025em}
+  .rules dd{max-width:26em;color:var(--muted)}
+
+  /* the last room is always dark, and the one place with gold in it */
+  .inside{color:#F6F1E6;background:radial-gradient(circle at 78% 50%,#1D1A17,#070708 62%);padding:72px 0;overflow:hidden}
+  .inside .wrap{display:grid;gap:36px;align-items:center}
+  .inside p{max-width:34em;margin-top:16px;color:#BDB6A8;font-size:18px}
+  .inside b{color:#F6F1E6}
+  .inside img{display:block;width:min(100%,360px);height:auto;margin:0 auto}
+  .inside .btn{margin-top:30px;color:#14120F;background:#F6F1E6;box-shadow:none}
+  .inside :focus-visible{outline-color:#F6F1E6}
+  footer{margin-top:0;border-top:0}
+
+  @media (min-width:760px){
+    .rules dl{grid-template-columns:repeat(3,1fr)}
+    .screens{justify-content:space-between;overflow:visible}
+    .screens figure{width:min(330px,28vw)}
+  }
+  @media (min-width:900px){
+    .hero{grid-template-columns:minmax(0,1.3fr) minmax(360px,1fr);gap:clamp(36px,5vw,84px);align-items:center;min-height:min(calc(100vh - 76px),860px);padding-top:0;padding-bottom:40px}
+    .thing{width:min(100%,calc(100vh - 150px),720px)}
+    .hero h1{font-size:clamp(54px,5.6vw,88px)}
+    .year{padding-top:72px;padding-bottom:120px}
+    .screens,.rules{padding-bottom:132px}
+    .inside .wrap{grid-template-columns:1.2fr 1fr;gap:64px}
+    .inside img{width:min(100%,480px)}
+    .inside{padding:96px 0}
+  }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="mark" href="landing.html"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 50 50 20 82 50M18 82 50 52 82 82"/></svg>Mettle</a>
+  <a class="btn small" href="./">Open the app</a>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="thing" id="thing"><img id="medal" src="media/medal-5.webp" width="900" height="900" alt=""></div>
+    <div>
+      <h1>Keep the day.<br>Earn the week.</h1>
+      <p class="lede">Mettle is a habit tracker. Every habit you keep cuts a line into the week's medal.</p>
+      <div class="days" id="days" role="group" aria-label="Try it: how much of the week was good?">
+        <button class="day" type="button" aria-pressed="true" aria-label="Monday">M</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Tuesday">T</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Wednesday">W</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Thursday">T</button>
+        <button class="day" type="button" aria-pressed="true" aria-label="Friday">F</button>
+        <button class="day" type="button" aria-pressed="false" aria-label="Saturday">S</button>
+        <button class="day" type="button" aria-pressed="false" aria-label="Sunday">S</button>
+      </div>
+      <p class="won" id="won" aria-live="polite">Silver. One more good day for gold.</p>
+      <div class="go"><a class="btn" href="./">Open the app</a><a href="./?demo=1">See an example year</a></div>
+    </div>
+  </div>
+
+  <section class="wrap year">
+    <h2>No two weeks look alike</h2>
+    <p class="big">A longer run cuts a longer line. This is a year of somebody's days, a medal a week.</p>
+    <picture><source srcset="media/year-dark.webp" media="(prefers-color-scheme:dark)">
+      <img src="media/year-light.webp" width="2040" height="680" loading="lazy" alt="Forty-eight medals in gold, silver, bronze and bare steel, each with its own pattern of lines"></picture>
+  </section>
+
+  <section class="wrap screens" aria-label="What it looks like" tabindex="0">
+    <figure>
+      <picture><source srcset="media/today-dark.webp" media="(prefers-color-scheme:dark)">
+        <img src="media/today-light.webp" width="780" height="1688" loading="lazy" alt="Today: the week's silver medal, and the habits under it as keys. The kept ones are gold"></picture>
+      <figcaption><b>Tick it</b>Half a day done makes it a good day.</figcaption>
+    </figure>
+    <figure>
+      <picture><source srcset="media/habit-dark.webp" media="(prefers-color-scheme:dark)">
+        <img src="media/habit-light.webp" width="780" height="1688" loading="lazy" alt="One habit: its year as lines round a dial, and the days in a row in the middle"></picture>
+      <figcaption><b>See how it went</b>A habit's whole year on one dial.</figcaption>
+    </figure>
+    <figure>
+      <picture><source srcset="media/progress-dark.webp" media="(prefers-color-scheme:dark)">
+        <img src="media/progress-light.webp" width="780" height="1688" loading="lazy" alt="Progress: every week so far as a small medal"></picture>
+      <figcaption><b>Collect the weeks</b>Three good days make bronze, five silver, six gold.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap rules">
+    <h2>It is on your side</h2>
+    <dl>
+      <div><dt>One miss is forgiven</dt><dd>Each habit gets one a week. The run carries on.</dd></div>
+      <div><dt>Rest days cost nothing</dt><dd>Mark a holiday or a sick week. Nothing breaks.</dd></div>
+      <div><dt>Not everything is daily</dt><dd>Ask for a habit on Mondays, or any three days a week.</dd></div>
+      <div><dt>A hard day asks for less</dt><dd>Set a habit aside, take a breath, write it down.</dd></div>
+      <div><dt>No nagging</dt><dd>One reminder a day if you want it. No guilt in it.</dd></div>
+      <div><dt>More when you want more</dt><dd>A gym log, meals, a cycle calendar, people to keep close. All off until you turn them on.</dd></div>
+    </dl>
+  </section>
+
+  <section class="inside">
+    <div class="wrap">
+      <div><h2>One file, nobody watching</h2>
+      <p>The whole app is <b>one HTML file</b>: no framework, no build step, no dependencies. It installs on a phone and works with no connection. The medals are not pictures: a small shader strikes each one from your own days.</p>
+      <p>There is <b>no account, no server and no tracking</b>. Your days stay in your browser, and one tap saves them to a file you keep.</p>
+      <p>Designed and directed by its maker.</p>
+      <a class="btn" href="./">Open the app</a></div>
+      <img src="media/medal-gold.webp" width="900" height="900" loading="lazy" alt="">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="./">Open the app</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a></div>
+</footer>
+
+<script>
+/* Press a day and the week is good up to it. The app's own rule: three good days earn bronze, five silver, six gold. */
+{ const days=[...document.querySelectorAll(".day")], $=id=>document.getElementById(id);
+  const SAY=["A blank medal. It starts on Monday.","Two more good days for bronze.","One more good day for bronze.","Bronze. Two more good days for silver.","Bronze. One more good day for silver.",
+    "Silver. One more good day for gold.","Gold.","Gold, and every day of it."];
+  const face=k=>{ const i=new Image(); i.src=`media/medal-${k}.webp`; return i; };
+  let at=5;
+  addEventListener("load",()=>{ for(const k of [6,7,4,3,2,1,0]) face(k); });
+  $("days").addEventListener("click",async e=>{
+    const i=days.indexOf(e.target.closest(".day")); if(i<0) return;
+    const k=at=i+1===at?i:i+1;                       // the last good day, pressed again, lets go
+    days.forEach((d,j)=>d.setAttribute("aria-pressed",j<k)); $("won").textContent=SAY[k];
+    const pic=face(k); try{ await pic.decode(); }catch(x){}
+    if(at!==k) return;
+    $("medal").src=pic.src; const t=$("thing"); t.classList.remove("hit"); void t.offsetWidth; t.classList.add("hit");
+  }); }
+</script>
+</body>
+</html>

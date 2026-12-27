@@ -1,0 +1,15 @@
+Everglades and Everglades: Overgrowth. Copyright (c) 2026 Pistarost. All rights reserved.
+
+The files in this folder come from the game Everglades and its side game, Everglades: Overgrowth:
+- island.js, island.bin and airship.bin from the website of Everglades, and the pictures still-*.webp, made with them
+- overgrowth.html, the whole of Everglades: Overgrowth, and the pictures pot.webp and play.webp
+
+They are not under the MIT licence of this repository. You may look at them and play the game here; you may not copy,
+change or use them elsewhere.
+
+overgrowth.html also contains three.js (MIT licence) and two fonts (SIL Open Font License 1.1). Those stay under
+their own licences, which stand at the top of that file.
+
+One thing differs from the game's website: island.js loads the two .bin files from its own folder.
+
+The game: https://playeverglades.pages.dev

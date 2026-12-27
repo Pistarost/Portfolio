@@ -1,0 +1,58 @@
+/* The pages beside the app: the front page, help, privacy, not found. The app's own two palettes, by day
+   and by night (the top of index.html), and its one face. */
+@import url("fonts/fonts.css");
+:root{
+  color-scheme:light;
+  --ink:#E9EBEE; --ink-2:#D9DCE1; --panel:#FBFCFD; --line:#D2D6DB; --bone:#15171B; --muted:#4B515B; --muted-2:#525862;
+  --key:#FBFCFD; --key-2:#F0F2F4; --lip:#FFFFFF; --edge:#A6AEBA; --rim:transparent;
+  --m:#E3BD68; --m-hi:#F8E3AB; --m-lo:#B98A34; --m-ink:#241903;
+  --shadow:rgba(40,48,60,.08); --shadow-deep:rgba(40,48,60,.3);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark;
+    --ink:#101113; --ink-2:#050506; --panel:#1D1F22; --line:#33363B; --bone:#F3F2EF; --muted:#B4B6BC; --muted-2:#A2A4AA;
+    --key:#222428; --key-2:#1A1B1F; --lip:#3B3E45; --edge:#08080A; --rim:#2C2E34;
+    --m:#DCB35C; --m-hi:#F6DFA4; --m-lo:#A87A2A; --m-ink:#201602;
+    --shadow:rgba(0,0,0,.3); --shadow-deep:rgba(0,0,0,.62)}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:17px;line-height:1.55;letter-spacing:-.006em;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+/* words you can press read as they do in the app: ink, with a line of metal under them */
+a{color:var(--bone);font-weight:600;text-decoration-color:var(--m-lo);text-decoration-thickness:2px;text-underline-offset:.28em}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px;border-radius:8px}
+/* the sides also keep clear of a notch on a phone held sideways */
+.wrap{width:100%;max-width:1360px;margin:0 auto;padding:0 max(clamp(20px,4vw,64px),env(safe-area-inset-right)) 0 max(clamp(20px,4vw,64px),env(safe-area-inset-left))}
+.read{max-width:680px}
+
+.top{display:flex;align-items:center;gap:20px;min-height:calc(76px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.mark{display:flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;font-weight:600;font-size:21px;letter-spacing:-.035em;color:var(--bone);text-decoration:none}
+.mark svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:16px;font-size:17px;font-weight:600;letter-spacing:-.015em;text-decoration:none;
+  color:var(--ink);background:var(--bone);box-shadow:0 7px 16px -6px var(--shadow-deep);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.small{min-height:44px;padding:0 18px;font-size:16px;border-radius:13px}
+
+h1{font-weight:600;font-size:clamp(38px,7vw,58px);line-height:1.03;letter-spacing:-.045em;text-wrap:balance}
+h2{font-weight:600;font-size:27px;line-height:1.12;letter-spacing:-.035em;margin:44px 0 10px;text-wrap:balance}
+p,li{color:var(--muted)}
+b,strong{color:var(--bone);font-weight:600}
+.read h1{margin:36px 0 12px}
+.read p+p,.read ul{margin-top:12px}
+.read li{margin:0 0 8px 20px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 0;font-weight:600;letter-spacing:-.012em;color:var(--bone);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex-shrink:0;width:9px;height:9px;margin-right:4px;border:solid var(--muted-2);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:translateY(4px) rotate(225deg)}
+details>:not(summary):last-child{margin-bottom:18px}
+
+footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 36px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--bone);text-decoration:underline}
+footer p{flex-basis:100%;font-size:15px;color:var(--muted-2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
