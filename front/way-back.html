@@ -1,0 +1,70 @@
+<!-- The way back to the room. tools/assemble.mjs puts this into both apps' pages, in this site's copies only.
+     Both apps keep the top of every screen clear for a phone's notch. This strip makes that clear part 44 px
+     taller and stands in it, so it covers nothing. An app installed on its own has no room and no strip.
+     It waits until React has started Oakling: React compares the page with what it expects, and draws the whole
+     app anew when it finds a stranger in it. -->
+<style>
+:root{--room-way:calc(env(safe-area-inset-top,0px) + 44px);--safe-area-inset-top:var(--room-way)}
+.room-way{display:block;--wall:#f3c553;--ink:#3b2a1c;--sill:#b8733f;position:fixed;z-index:2147483000;inset:0 0 auto;box-sizing:border-box;height:var(--room-way);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);background:var(--wall);box-shadow:inset 0 -3px 0 var(--sill)}
+.room-way.night{--wall:#2b2f4e;--ink:#f4ead6;--sill:#5b4038}
+.room-way a{display:inline-flex;align-items:center;gap:7px;height:41px;padding:0 16px 0 12px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.room-way svg{width:9px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.room-way a:focus-visible{outline:3px solid var(--ink);outline-offset:-5px;border-radius:9px}
+@media (hover:hover){.room-way a:hover span{text-decoration:underline;text-underline-offset:.25em}}
+@media not all and (display-mode:browser){:root{--room-way:env(safe-area-inset-top,0px)}.room-way{display:none}}
+@media print{.room-way{display:none}}
+</style>
+<script>
+/* Out of the room's window you fly into Oakling's garden (room3d/garden.js), and the medal lands where Mettle's own
+   medal stands (room3d/room.js). The last picture comes along and stays until the app has drawn its garden or its
+   medal; then it draws in to the place where that one stands and lets go. On a first visit Oakling first puts its
+   words away in the browser, two to four seconds: meanwhile the picture keeps drifting nearer. It is only paint on
+   the page's own root: React never meets it, and it goes by itself after nine seconds, whatever happens.
+   Out of the pot comes a slime that sticks to the glass (room3d/pot.js). It stays there until Everglades: Overgrowth has
+   built its isle (fourteen seconds at most), and then it slides down. */
+{
+  let view=null; try{ view=JSON.parse(sessionStorage.getItem("pistarost.view")); sessionStorage.removeItem("pistarost.view"); }catch{}
+  const medal=location.pathname.includes("/mettle/"), find=()=>document.querySelector(medal?'[data-room="medal"]':".garden:has(svg)")?.getBoundingClientRect(), PATIENCE=medal?1500:8000;
+  if(view&&location.pathname.includes("/overgrowth/")&&Date.now()-view.at<20000&&document.adoptedStyleSheets){
+    // what is left of it as it goes: the edge above, with drops that hang on longer
+    const edge="M0 230V118C4 118 5 104 8 104S11 126 15 126 19 112 22 112 25 129 30 129 34 101 38 101 41 122 45 122 49 115 52 115 56 129 60 129 64 106 67 106 71 125 75 125 79 110 82 110 86 128 90 128 93 108 96 108 99 116 100 116V230Z";
+    const sheet=new CSSStyleSheet(), paint=(y,more="")=>sheet.replaceSync(`@keyframes room-gone{to{opacity:0;visibility:hidden}}html::before{content:"";position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147482999;pointer-events:none;background:url("${view.pic}") 50% 50%/cover;mask:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 230' preserveAspectRatio='none'><path d='${edge}'/></svg>`)}") 0 ${y}%/${innerWidth<innerHeight?200:100}% 230% no-repeat;animation:room-gone .3s 20s forwards;${more}}`);
+    paint(100); document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet]; const t0=performance.now();
+    // the first pictures of the isle come slowly on a slow computer: the slime waits for eight quick ones in a row, or for two seconds
+    const calm=then=>{ const from=performance.now(); let last=from, n=0; const f=now=>{ n=now-last<50?n+1:0; last=now; n>8||now-from>2000?then():requestAnimationFrame(f); }; requestAnimationFrame(f); };
+    const go=()=>{ if(!document.querySelector("#load.off")&&performance.now()-t0<14000) return setTimeout(go,60); calm(()=>{ paint(0,"transform:translateY(5%);transition:mask-position 1.15s cubic-bezier(.55,.06,.75,.55),transform 1.15s cubic-bezier(.55,.06,.75,.55)"); setTimeout(()=>{ document.adoptedStyleSheets=document.adoptedStyleSheets.filter(s=>s!==sheet); },1250); }); };
+    addEventListener("DOMContentLoaded",go);
+  }
+  else if(view&&(medal||location.pathname.includes("/oakling/"))&&Date.now()-view.at<20000&&document.adoptedStyleSheets){
+    const [x,y,w,h]=view.box, sheet=new CSSStyleSheet(), paint=more=>sheet.replaceSync(`@keyframes room-gone{to{opacity:0;visibility:hidden}}html::before{content:"";position:fixed;left:0;top:0;width:${view.w}px;height:${view.h}px;z-index:2147482999;pointer-events:none;background:url("${view.pic}") 0 0/100% 100%;transform-origin:${x}px ${y}px;clip-path:inset(0);animation:room-gone .3s 9s forwards;transition:transform .5s cubic-bezier(.5,0,.2,1),clip-path .5s cubic-bezier(.5,0,.2,1),opacity .4s .38s;${more}}`);
+    paint(""); document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];
+    const t0=performance.now(), off=()=>{ document.adoptedStyleSheets=document.adoptedStyleSheets.filter(s=>s!==sheet); };
+    const go=()=>{ const g=find(), late=performance.now()-t0;
+      if(!g&&late<PATIENCE) return setTimeout(go,60);
+      setTimeout(()=>{ const r=find(), cut=medal?"":`clip-path:inset(${y}px ${view.w-x-w}px ${view.h-y-h}px ${x}px round ${x?32:0}px);`; // Mettle's ground is the same all over the page
+        paint(r?`transform:translate(${r.x-x}px,${r.y-y}px) scale(${r.width/w},${r.height/h});${cut}opacity:0${medal?";transition-delay:0s":""}`:"opacity:0;transition-delay:0s"); setTimeout(off,1000); },g?medal?450:300:0); }; // Mettle lifts its own first cover in under half a second
+    const k=medal?1:1.045; // nearer to the acorn; a medal that has landed lies still
+    addEventListener("DOMContentLoaded",()=>{ requestAnimationFrame(()=>paint(`transform:translate(${(1-k)*w*.55}px,${(1-k)*h*.75}px) scale(${k});transition:transform 7s cubic-bezier(.25,.5,.4,1)`)); go(); });
+  }
+}
+{
+  const rooms={{rooms}}, bar=document.createElement("room-way"); bar.className="room-way"; bar.innerHTML='<a><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M7.500 1.500l-6 6 6 6"/></svg><span></span></a>'; const link=bar.firstElementChild, says=link.lastElementChild;
+  let room=null, light=null; try{ room=sessionStorage.getItem("pistarost.room"); light=localStorage.getItem("pistarost.light"); }catch{}
+  if(!rooms[room]) room="{{home}}"; // straight here, without the room
+  link.href=room; link.lang=rooms[room].lang; says.textContent=rooms[room].back;
+  bar.classList.toggle("night",light?light==="off":matchMedia("(prefers-color-scheme:dark)").matches);
+  let waits=0; const put=()=>{ // React leaves its mark on every element it has taken over, from the first one on
+    if(waits++<200&&document.querySelector('script[src*="/_next/"]')&&![...document.body.children].some(e=>Object.keys(e).some(k=>k.startsWith("__reactFiber")))) return setTimeout(put,50);
+    document.body.prepend(bar);
+    // an app that starts afresh after an error of its own clears the page: then the way back is needed most
+    new MutationObserver(()=>{ if(!bar.isConnected) document.body.prepend(bar); }).observe(document.body,{childList:true}); };
+  addEventListener("DOMContentLoaded",put);
+  link.addEventListener("click",e=>{
+    if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    // the room you came from is still there, as you left it, and needs no connection: so go back to that one
+    const all=window.navigation?.entries()??[], last=all.slice(0,window.navigation?.currentEntry?.index??0).reverse().find(x=>rooms[new URL(x.url).pathname]);
+    if(last){ e.preventDefault(); const to=navigation.traverseTo(last.key), other=()=>{ location.href=room; }; to.committed.catch(other); to.finished.catch(()=>{}); }
+    else if(!navigator.onLine){ e.preventDefault(); says.textContent=rooms[room].away; }
+  });
+}
+</script>

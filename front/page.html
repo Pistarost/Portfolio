@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#f3c553" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#2b2f4e" media="(prefers-color-scheme:dark)">
+<link rel="canonical" href="{{site}}{{here}}">
+<link rel="alternate" hreflang="en" href="{{site}}"><link rel="alternate" hreflang="hu" href="{{site}}hu/">
+<meta property="og:type" content="website"><meta property="og:title" content="{{title}}"><meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{site}}{{here}}"><meta property="og:image" content="{{site}}img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{up}}img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{{up}}img/icon-180.png">
+<link rel="preload" href="{{up}}fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{up}}style.css">
+<script src="{{up}}room.js"></script>
+</head>
+<body>
+<main>
+<div class="room">
+  <a class="lang" href="{{otherHref}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{other}}</a>
+  <header class="hello">
+    <h1>{{hello}}</h1>
+    <p>{{press}}</p>
+  </header>
+  <button class="switch" type="button" role="switch" aria-checked="true" aria-label="{{light}}" hidden><i></i></button>
+  <button class="still" type="button" aria-pressed="false" hidden>{{still}}</button>
+  <!-- The things in the room open the apps too. The buttons below say the same for a keyboard and a screen reader. -->
+  <div class="wall">
+    <a class="window" href="{{up}}oakling/" tabindex="-1" aria-hidden="true"><span class="view">
+      <picture><source class="night" srcset="{{up}}img/garden-0-dark.webp" media="(prefers-color-scheme:dark)"><img src="{{up}}img/garden-0.webp" alt="" width="1100" height="946"></picture>
+      <picture><source class="night" srcset="{{up}}img/garden-1-dark.webp" media="(prefers-color-scheme:dark)"><img src="{{up}}img/garden-1.webp" alt="" width="1100" height="946"></picture>
+      <picture><source class="night" srcset="{{up}}img/garden-5-dark.webp" media="(prefers-color-scheme:dark)"><img src="{{up}}img/garden-5.webp" alt="" width="1100" height="946"></picture>
+      <picture><source class="night" srcset="{{up}}img/garden-year-dark.webp" media="(prefers-color-scheme:dark)"><img src="{{up}}img/garden-year.webp" alt="" width="1600" height="1376"></picture>
+      <i class="bar v"></i><i class="bar h"></i><i class="bar x"></i></span></a>
+    <a class="postcard" href="https://playeverglades.pages.dev" data-fly="{{fly}}" tabindex="-1" aria-hidden="true"><picture><source class="night" srcset="{{up}}everglades/still-night.webp" media="(prefers-color-scheme:dark)"><img src="{{up}}everglades/still-day.webp" alt="" width="864" height="595"></picture><span>Everglades</span></a>
+    <a class="pot" href="{{up}}overgrowth/" tabindex="-1" aria-hidden="true"><img src="{{up}}everglades/pot.webp" width="960" height="585" alt=""></a>
+    <a class="medal" href="{{up}}mettle/{{example}}" tabindex="-1" aria-hidden="true">
+      <svg viewBox="0 0 200 96"><path d="M46 92 74 12h12L62 92zM154 92 126 12h-12l24 80z"/></svg>
+      <img src="{{up}}img/medal.webp" width="400" height="400" alt="">
+      <svg viewBox="0 0 200 40"><path d="M34 14h132v14H34zM40 28h14v9H40zM146 28h14v9h-14z"/></svg></a>
+  </div>
+  <div class="sill"></div>
+  <div class="ledge"></div>
+  <div class="sill low"></div>
+  <div class="under">
+    <section class="thing mettle"><h2>Mettle</h2><p>{{mettle}}</p><a class="btn" href="{{up}}mettle/{{example}}">{{mettleOpen}}</a></section>
+    <section class="thing oakling"><h2>Oakling</h2><p>{{oakling}}</p><a class="btn" href="{{up}}oakling/">{{oaklingOpen}}</a></section>
+    <section class="thing overgrowth"><h2><small>Everglades:</small> Overgrowth</h2><p>{{overgrowth}}</p><a class="btn" href="{{up}}overgrowth/">{{overgrowthOpen}}</a></section>
+    <section class="thing everglades"><h2>Everglades</h2><p>{{everglades}}</p><a class="txt" href="https://playeverglades.pages.dev">{{evergladesOpen}}</a></section>
+  </div>
+</div>
+<div class="close">
+  <section>
+    <h2>{{mettleHead}}</h2>
+    <p>{{mettleMore}}</p>
+    <div class="shots">
+      <picture><source class="night" srcset="{{up}}img/today-dark.webp" media="(prefers-color-scheme:dark)"><img src="{{up}}img/today-light.webp" width="780" height="1688" loading="lazy" alt="{{mettleAlt1}}"></picture>
+      <picture><source class="night" srcset="{{up}}img/progress-dark.webp" media="(prefers-color-scheme:dark)"><img src="{{up}}img/progress-light.webp" width="780" height="1688" loading="lazy" alt="{{mettleAlt2}}"></picture>
+    </div>
+  </section>
+  <section>
+    <h2>{{oaklingHead}}</h2>
+    <p>{{oaklingMore}}</p>
+    <div class="shots">
+      <picture><source class="night" srcset="{{up}}img/oak-learn-dark.webp" media="(prefers-color-scheme:dark)"><img src="{{up}}img/oak-learn.webp" width="750" height="1624" loading="lazy" alt="{{oaklingAlt1}}"></picture>
+      <picture><source class="night" srcset="{{up}}img/oak-end-dark.webp" media="(prefers-color-scheme:dark)"><img src="{{up}}img/oak-end.webp" width="750" height="1624" loading="lazy" alt="{{oaklingAlt2}}"></picture>
+    </div>
+  </section>
+  <section class="broad">
+    <h2>{{overgrowthHead}}</h2>
+    <p>{{overgrowthMore}}</p>
+    <div class="shots"><img src="{{up}}everglades/play.webp" width="1600" height="1000" loading="lazy" alt="{{overgrowthAlt}}"></div>
+  </section>
+</div>
+</main>
+<!-- Behind the frame on the wall (room3d/island.js). Without the 3D room the frame is a link to the game's page. -->
+<dialog class="aloft" aria-labelledby="aloft" tabindex="-1">
+  <div class="plate">
+    <h2 id="aloft">Everglades</h2>
+    <p>{{aloft}}</p>
+    <a class="btn" href="https://playeverglades.pages.dev">{{evergladesOpen}}</a><button class="txt" type="button">{{back}}</button>
+  </div>
+</dialog>
+<footer>
+  <p>{{keep}}</p>
+</footer>
+</body>
+</html>
